@@ -1,0 +1,10 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v1.1.0
+_src_path: gh:bradley1320/repo-template
+description: 'Website form leads into Google Sheets, sorted by Claude into hot, warm,
+    cold or spam, with a Gmail alert for hot ones: an n8n workflow run in Docker'
+needs_system_deps: false
+package_name: n8n_lead_triage
+project_name: n8n-lead-triage
+python_version: '3.12'
+year: 2026

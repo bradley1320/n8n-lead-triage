@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "n8n-lead-triage"
+version = "0.1.0"
+description = "Website form leads into Google Sheets, sorted by Claude into hot, warm, cold or spam, with a Gmail alert for hot ones: an n8n workflow run in Docker"
+readme = "README.md"
+license = { text = "All rights reserved. Portfolio sample: see LICENSE." }
+requires-python = ">=3.12"
+authors = [{ name = "bradley1320" }]
+dependencies = []
+
+# Heavy or platform-specific deps go here, NOT in dependencies, and are imported
+# inside the function that needs them. tests/test_import_surface.py enforces it.
+[project.optional-dependencies]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+n8n-lead-triage = "n8n_lead_triage.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/n8n_lead_triage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+# NOTE: no coverage threshold on purpose. Declaring fail_under while CI never
+# passes --cov is a gate that has never once executed.
