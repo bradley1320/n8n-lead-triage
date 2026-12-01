@@ -1,0 +1,13 @@
+Copyright (c) 2026 bradley1320. All rights reserved.
+
+This repository is published as a portfolio sample, so that its code, tests,
+workflow and documentation can be read and evaluated. No licence is granted
+to use, copy, modify, merge, publish, distribute, sublicense or sell this
+software or workflow, in whole or in part, or to run it for anyone else,
+without the copyright holder's prior written permission. GitHub's Terms of
+Service let other GitHub users view and fork public repositories on GitHub;
+this notice grants nothing beyond that.
+
+n8n is a separate product with its own licence (the Sustainable Use License,
+https://docs.n8n.io/sustainable-use-license/); this repository contains a
+workflow for it, not n8n itself.

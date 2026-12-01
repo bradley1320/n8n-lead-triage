@@ -1,0 +1,37 @@
+# n8n for this project, on this PC only.
+#
+#   docker compose up -d        start (the first run downloads the ~370 MB image)
+#   docker compose down         stop; the data volume, credentials included, stays
+#
+# Credentials (the Anthropic key, the Google sign-in) live encrypted in the
+# n8n_data volume, never in this repo.
+services:
+  n8n:
+    # Pinned, not :latest. 3.5.0 was a day old when this was set up; 3.4.1 had
+    # a week in the field. Bump on purpose, after reading the release notes.
+    image: n8nio/n8n:3.4.1
+    container_name: n8n-lead-triage
+    restart: unless-stopped
+    ports:
+      # 127.0.0.1, not 0.0.0.0: the form and webhook answer only on this PC,
+      # so nobody on the network can submit leads and spend the API credit.
+      - "127.0.0.1:5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=America/Chicago
+      - TZ=America/Chicago
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_VERSION_NOTIFICATIONS_ENABLED=false
+      - N8N_PERSONALIZATION_ENABLED=false
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # The workflow file, so the n8n CLI inside the container can import and
+      # export it: workflows/lead-triage.json is the source of truth in git.
+      - ./workflows:/workflows
+
+volumes:
+  n8n_data:
