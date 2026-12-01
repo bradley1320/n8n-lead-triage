@@ -326,5 +326,7 @@ def build(settings: Settings | None = None) -> dict:
 
 def write(workflow: dict, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(workflow, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # LF on every OS: on Windows write_text emits CRLF, and git sees a change.
+    text = json.dumps(workflow, indent=2, ensure_ascii=False) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
     return path
