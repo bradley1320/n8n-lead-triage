@@ -15,8 +15,12 @@ believes it.*
   `send` (sample leads, `--fresh` tags addresses). 19 tests; the Code nodes
   run for real in Node with n8n's globals faked.
 
+- 2026-12-01: public on GitHub (all rights reserved, portfolio sample) and
+  on the owner's Upwork portfolio, first in the list: the workflow canvas,
+  the colour-coded sheet and the alert email (cropped to subject and body;
+  all leads made up), linked to this repo.
+
 ## What's next
-- Screenshots for the portfolio: the n8n canvas, the sheet, the alert email.
 - Optional: a `verify` command that reads the sheet back after `send`, so
   the production path (which answers before triage) is checked by a test,
   not by eye.
